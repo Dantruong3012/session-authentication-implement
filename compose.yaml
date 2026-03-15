@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: user-credentials
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Dantruong@30122020 # Bạn có thể đổi mật khẩu này
+      MYSQL_DATABASE: user_credentail
+    ports:
+      - "3307:3306"
+    volumes:
+      # Bắt buộc phải là thư mục /docker-entrypoint-initdb.d/ bên trong container
+      - ./user-db.sql:/docker-entrypoint-initdb.d/user-db.sql
